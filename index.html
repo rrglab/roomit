@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#5b4cf0" />
+  <meta name="description" content="Phase Shift is a private coach that helps you act well now and need less help over time." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>Phase Shift</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="screen active" data-screen="welcome">
+      <div class="welcome-glow"></div>
+      <div class="welcome-copy">
+        <div class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="eyebrow">PHASE SHIFT</p>
+        <h1>Your practice coach.<br><em>Learn by doing.</em></h1>
+        <p>Understand the room. Know when to speak. Get better until you need less help.</p>
+        <small>You need me now, but not forever.</small>
+      </div>
+      <div class="bottom-actions">
+        <button class="primary" data-go="home">Get started</button>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="home">
+      <header>
+        <div>
+          <p class="eyebrow">Good morning</p>
+          <h2>What are you walking into?</h2>
+        </div>
+        <button class="icon-btn" id="settingsButton" data-go="settings" aria-label="Open settings">•••</button>
+      </header>
+
+      <article class="card coach-hero">
+        <div class="card-topline">
+          <span>Private coach</span>
+          <span class="status"><i></i> Ready</span>
+        </div>
+        <h3>Listen before you join.</h3>
+        <p>Phase Shift builds context first, then gives short, private cues only when they help.</p>
+        <button class="primary" data-go="coach">Start practice coach</button>
+      </article>
+
+      <div class="mode-grid">
+        <button class="mode-card" data-go="interview">
+          <span class="mode-icon">◎</span>
+          <strong>Interview</strong>
+          <small>Answer clearly. Stay relevant.</small>
+        </button>
+        <button class="mode-card" data-go="coach" data-mode="networking">
+          <span class="mode-icon">↗</span>
+          <strong>Networking</strong>
+          <small>Enter naturally. Listen better.</small>
+        </button>
+      </div>
+
+      <section class="section growth-section">
+        <div class="section-title">
+          <h3>Your growth</h3>
+          <span>Last 7 days</span>
+        </div>
+        <article class="card growth-card">
+          <div><strong>68%</strong><span>less prompting</span></div>
+          <div><strong>+22%</strong><span>follow-up questions</span></div>
+          <div><strong>−31%</strong><span>interruptions</span></div>
+        </article>
+        <p class="principle">The goal is not better dependence. The goal is better you.</p>
+      </section>
+
+      <section class="section language-entry">
+        <div class="section-title"><h3>Language shift</h3><span>Spanish · B1</span></div>
+        <article class="card compact-card">
+          <div>
+            <strong>Evening reinforcement</strong>
+            <span><b id="homeEligibleCount">0</b> sleep-eligible cues</span>
+          </div>
+          <button class="secondary small" data-go="learn">Open</button>
+        </article>
+      </section>
+
+      <nav>
+        <button class="nav-item active" data-go="home"><span>⌂</span>Home</button>
+        <button class="nav-item" data-go="coach"><span>◉</span>Coach</button>
+        <button class="nav-item" data-go="learn"><span>◇</span>Learn</button>
+        <button class="nav-item" data-go="morning"><span>↗</span>Recall</button>
+      </nav>
+    </section>
+
+    <section class="screen" data-screen="coach">
+      <header class="compact coach-header">
+        <button class="icon-btn" data-go="home" aria-label="Back">‹</button>
+        <span>Private coach</span>
+        <button class="text-btn" id="coachModeButton">Social</button>
+      </header>
+
+      <div class="coach-focus">
+        <div class="coach-live-card card" id="coachLiveCard">
+          <div class="listen-state">
+            <div class="ear-pulse" id="earPulse"><span></span></div>
+            <div>
+              <p class="eyebrow" id="listenLabel">READY</p>
+              <h2 id="listenTitle">Listen before you join.</h2>
+            </div>
+          </div>
+
+          <p id="contextSummary">Open Session details to start the synthetic conversation exercise.</p>
+
+          <article class="cue-card" id="cueCard" aria-live="polite">
+            <span>PRIVATE CUE</span>
+            <strong id="liveCue">Keep listening.</strong>
+            <small id="cueReason">The coach stays quiet until it has enough context.</small>
+          </article>
+
+          <button class="primary" id="listenButton" disabled>Live microphone unavailable</button>
+        </div>
+
+        <details class="coach-details">
+          <summary>Session details</summary>
+          <div class="coach-details-body">
+            <div class="signal-row" id="signalRow">
+              <span>Topic <b>—</b></span>
+              <span>Tone <b>—</b></span>
+              <span>Opening <b>—</b></span>
+            </div>
+
+            <div class="transcript-card card">
+              <div class="section-title"><h3>Ambient context</h3><span id="transcriptState">No audio stored</span></div>
+              <div id="transcript" class="transcript">
+                <p>Conversation context appears here while the session is active.</p>
+              </div>
+            </div>
+
+            <div class="coach-secondary-actions">
+              <button class="secondary" id="demoCoachButton">Load practice demo</button>
+              <button class="quiet-button" id="finishCoachButton" disabled>Finish & coach me</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="interview">
+      <header class="compact">
+        <button class="icon-btn" data-go="home" aria-label="Back">‹</button>
+        <span>Interview coach</span>
+        <span>Live</span>
+      </header>
+
+      <div class="interview-intro">
+        <p class="eyebrow">BEFORE</p>
+        <h2>What is the job?</h2>
+        <label class="recall-input">
+          <span>Role / company</span>
+          <input id="interviewRole" autocomplete="off" placeholder="e.g. VP Product · Acme" />
+        </label>
+        <div class="goal-chips">
+          <button class="chip active" data-goal="clear">Be clear</button>
+          <button class="chip" data-goal="concise">Be concise</button>
+          <button class="chip" data-goal="confident">Stay calm</button>
+        </div>
+      </div>
+
+      <article class="cue-card interview-cue" aria-live="polite">
+        <span>IN YOUR EAR</span>
+        <strong id="interviewCue">Answer the question first.</strong>
+        <small id="interviewReason">Then give one concrete example and the result.</small>
+      </article>
+
+      <article class="card interview-status">
+        <div><span>Answer length</span><strong id="answerLength">Good</strong></div>
+        <div><span>Question coverage</span><strong id="questionCoverage">—</strong></div>
+        <div><span>Self / interviewer talk</span><strong id="talkRatio">—</strong></div>
+      </article>
+
+      <div class="bottom-actions stacked">
+        <button class="primary" id="interviewDemoButton">Start interview simulation</button>
+        <button class="secondary" id="finishInterviewButton" disabled>Finish & review</button>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="debrief">
+      <header class="compact">
+        <button class="icon-btn" data-go="home" aria-label="Close">‹</button>
+        <span>Your coaching</span>
+        <span>Today</span>
+      </header>
+
+      <div class="debrief-head">
+        <p class="eyebrow">AFTER</p>
+        <h2>Use less help next time.</h2>
+        <p>Phase Shift turns live cues into skills. What you handle yourself stops being prompted.</p>
+      </div>
+
+      <article class="card coach-note">
+        <span>Keep</span>
+        <strong id="keepSkill">You waited for a natural opening.</strong>
+      </article>
+      <article class="card coach-note">
+        <span>Work on</span>
+        <strong id="workSkill">Ask one follow-up before sharing your own story.</strong>
+      </article>
+      <article class="card coach-note fade-note">
+        <span>Fade next time</span>
+        <strong id="fadeSkill">Opening cues — you handled this without help twice.</strong>
+      </article>
+
+      <div class="independence-card card">
+        <div class="independence-top"><span>Coach dependence</span><strong id="dependenceScore">32%</strong></div>
+        <div class="independence-bar"><span style="width:32%"></span></div>
+        <small>Target: fewer interventions as your skill improves.</small>
+      </div>
+
+      <div class="bottom-actions">
+        <button class="primary" data-go="home">Done</button>
+        <p class="microcopy">You need me now, but not forever.</p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="learn">
+      <header class="compact">
+        <button class="icon-btn" data-go="home" aria-label="Back">‹</button>
+        <span>Evening session</span>
+        <span class="step-count">1 / 4</span>
+      </header>
+
+      <div class="lesson-progress"><span style="width:25%"></span></div>
+
+      <div class="lesson-wrap">
+        <p class="eyebrow">Travel essentials</p>
+        <div class="phrase-card">
+          <span class="language">Spanish</span>
+          <h2 id="targetPhrase">¿A qué hora abre?</h2>
+          <button class="sound" id="playPhrase" aria-label="Play pronunciation">▶</button>
+        </div>
+        <div class="translation-card">
+          <span class="language">English</span>
+          <h3 id="translation">What time does it open?</h3>
+        </div>
+        <p class="hint">Say it once before continuing. Phase Shift only replays material you have actively encountered.</p>
+      </div>
+
+      <div class="bottom-actions stacked">
+        <button class="primary" id="knowButton">I know this</button>
+        <button class="secondary" id="againButton">Show me again</button>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="sleep">
+      <header class="compact">
+        <button class="icon-btn" data-go="home" aria-label="Back">‹</button>
+        <span>Sleep mode</span>
+        <span></span>
+      </header>
+
+      <div class="sleep-orb"><div></div></div>
+
+      <div class="sleep-copy">
+        <p class="eyebrow">Tonight’s replay set</p>
+        <h2>Protect sleep first.</h2>
+        <p>Phase Shift only uses cues from material learned while awake. Replay stays sparse and can stop if sleep appears disturbed.</p>
+      </div>
+
+      <article class="card protocol">
+        <div><span>Eligible cues</span><strong id="eligibleCount">0</strong></div>
+        <div><span>Replay density</span><strong>Minimal</strong></div>
+        <div><span>Disturbance response</span><strong>Stop</strong></div>
+        <div><span>New instruction</span><strong>Off</strong></div>
+      </article>
+
+      <div class="bottom-actions">
+        <button class="primary" id="armSleep" disabled>Arm sleep mode</button>
+        <p class="microcopy" id="sleepStatus">Not armed</p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="morning">
+      <header class="compact">
+        <button class="icon-btn" data-go="home" aria-label="Back">‹</button>
+        <span>Morning recall</span>
+        <span>0:42</span>
+      </header>
+
+      <div class="morning-wrap">
+        <p class="eyebrow">No hints</p>
+        <h2>How do you say:</h2>
+        <div class="prompt-card">
+          <p>What time does it open?</p>
+        </div>
+
+        <label class="recall-input">
+          <span>Your answer</span>
+          <input id="recallAnswer" autocomplete="off" placeholder="Type in Spanish…" />
+        </label>
+
+        <div class="result" id="recallResult" aria-live="polite"></div>
+      </div>
+
+      <div class="bottom-actions stacked">
+        <button class="primary" id="checkRecall">Check recall</button>
+        <button class="secondary" data-go="home">Finish later</button>
+      </div>
+    </section>
+
+    <section class="screen settings-screen" data-screen="settings">
+      <header class="compact">
+        <button class="icon-btn" data-go="home" aria-label="Back">‹</button>
+        <span>Control center</span>
+        <span></span>
+      </header>
+
+      <div class="settings-intro">
+        <p class="eyebrow">YOUR COACH, YOUR RULES</p>
+        <h2>Make help useful. Keep control.</h2>
+        <p>Phase Shift is designed to transfer capability to you, not keep you dependent on a system.</p>
+      </div>
+
+      <section class="settings-group" aria-labelledby="privacyHeading">
+        <div class="section-title"><h3 id="privacyHeading">Privacy boundary</h3><span id="privacyState">Local practice edition</span></div>
+        <article class="card setting-card">
+          <div><strong>Microphone sessions</strong><small>Not included in this public practice edition.</small></div>
+          <button class="toggle" id="micConsent" disabled role="switch" aria-checked="false"><span></span><em>Off</em></button>
+        </article>
+        <article class="card setting-card">
+          <div><strong>Save transcripts</strong><small>Off means session text is discarded when you leave.</small></div>
+          <button class="toggle" id="transcriptConsent" role="switch" aria-checked="false"><span></span><em>Off</em></button>
+        </article>
+        <article class="card setting-card">
+          <div><strong>Private cue audio</strong><small>Visual cues only in this public edition.</small></div>
+          <button class="toggle" id="audioConsent" disabled role="switch" aria-checked="false"><span></span><em>Off</em></button>
+        </article>
+      </section>
+
+      <section class="settings-group" aria-labelledby="growthHeading">
+        <div class="section-title"><h3 id="growthHeading">Coach behavior</h3><span>Independence first</span></div>
+        <article class="card setting-card setting-card-column">
+          <div><strong>Prompt fading</strong><small>Reduce cues as you demonstrate the skill.</small></div>
+          <label class="range-row"><span>More help</span><input id="fadeSensitivity" type="range" min="1" max="5" value="3" /><span>Less help</span></label>
+        </article>
+        <article class="card setting-card">
+          <div><strong>Coach profile</strong><small id="profileSummary">Short, calm and direct</small></div>
+          <button class="secondary small" id="profileButton">Change</button>
+        </article>
+      </section>
+
+      <section class="settings-group" aria-labelledby="dataHeading">
+        <div class="section-title"><h3 id="dataHeading">Your data</h3><span id="dataSummary">Stored on this device</span></div>
+        <article class="card data-card">
+          <div><strong id="sessionCount">0</strong><small>completed coaching sessions</small></div>
+          <div><strong id="skillCount">0</strong><small>learned language cues</small></div>
+          <div><strong id="storageMode">Local</strong><small>storage mode</small></div>
+        </article>
+        <div class="settings-actions">
+          <button class="secondary" id="exportData">Export my data</button>
+          <button class="quiet-button danger" id="clearData">Delete local data</button>
+        </div>
+      </section>
+
+      <div class="bottom-actions">
+        <button class="primary" data-go="home">Back to coach</button>
+        <p class="microcopy" id="settingsMessage" aria-live="polite">No account required for the prototype.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="ear-output.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

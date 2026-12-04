@@ -1,0 +1,13 @@
+{
+  "name": "Phase Shift — Private Coach",
+  "short_name": "Phase Shift",
+  "description": "A private coach that helps you act well now and need less help over time.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f6fb",
+  "theme_color": "#5b4cf0",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

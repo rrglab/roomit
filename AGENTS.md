@@ -1,0 +1,1 @@
+Read README.md; run npm test and inspect the local practice demo. Do not introduce live microphone capture, remote advice, credentials or private data. Report exact tested revision and actual results.
