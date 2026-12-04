@@ -184,7 +184,7 @@ nav{
 }
 
 @media (min-width:1050px){
-  .screen[data-screen="home"]{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:auto auto 1fr auto;column-gap:22px;align-content:start}
+  .screen.active[data-screen="home"]{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:auto auto 1fr auto;column-gap:22px;align-content:start}
   .screen[data-screen="home"] header{grid-column:1/-1}
   .screen[data-screen="home"] .coach-hero{grid-column:1;grid-row:2/4}
   .screen[data-screen="home"] .mode-grid{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr}
